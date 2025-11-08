@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "dev":"npx tailwindcss -i channel/static/src/input.css -o channel/static/src/output.css --watch"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.16",
+    "tailwindcss": "^4.1.16"
+  }
+}

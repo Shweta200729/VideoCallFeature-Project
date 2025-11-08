@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            backgroundImage: {
+              'gradient-main': 'linear-gradient(135deg, #2563eb, #7c3aed)',
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body
+    class="flex items-center justify-center min-h-screen bg-gradient-main text-gray-800"
+  >
+    <!-- Login Card -->
+    <div
+      class="relative w-full max-w-md bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl shadow-2xl p-10 transition-transform transform hover:scale-[1.02]"
+    >
+      <!-- Decorative Background Blobs -->
+      <div
+        class="absolute -top-10 -right-10 w-32 h-32 bg-purple-500/30 rounded-full blur-2xl"
+      ></div>
+      <div
+        class="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-500/30 rounded-full blur-2xl"
+      ></div>
+
+      <!-- Title -->
+      <h2
+        class="text-4xl font-extrabold text-center text-white mb-8 drop-shadow-lg"
+      >
+        Welcome Back
+      </h2>
+
+      <!-- Form -->
+      <form action="#" method="POST" class="space-y-5 relative z-10">
+        {% csrf_token %}
+        <!-- Username -->
+        <div>
+          <label
+            for="Username"
+            class="block text-sm font-medium text-gray-100 mb-1"
+            >Username</label
+          >
+          <input
+            type="text"
+            id="text"
+            name="username"
+            required
+            class="mt-1 w-full px-4 py-3 border border-white/30 rounded-xl bg-white/20 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:bg-white/30 transition"
+            placeholder="Enter your Username"
+          />
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label
+            for="password"
+            class="block text-sm font-medium text-gray-100 mb-1"
+            >Password</label
+          >
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            class="mt-1 w-full px-4 py-3 border border-white/30 rounded-xl bg-white/20 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:bg-white/30 transition"
+            placeholder="Enter your password"
+          />
+        </div>
+
+        <!-- Remember Me + Forgot Password -->
+        <div
+          class="flex items-center justify-between text-sm text-gray-200 mt-3"
+        >
+          <label class="flex items-center">
+            <input
+              type="checkbox"
+              class="h-4 w-4 text-yellow-400 focus:ring-yellow-400 border-white/30 rounded bg-white/10"
+            />
+            <span class="ml-2">Remember me</span>
+          </label>
+          <a href="#" class="text-yellow-300 hover:text-yellow-200 transition"
+            >Forgot Password?</a
+          >
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="w-full mt-4 bg-yellow-400 text-gray-900 font-semibold py-3 rounded-xl hover:bg-yellow-300 transition transform hover:scale-105 shadow-lg"
+        >
+          Login
+        </button>
+      </form>
+
+      <!-- Register Link -->
+      <p class="text-sm text-gray-200 text-center mt-6">
+        Don’t have an account?
+        <a
+          href="{% url 'signup_view' %}"
+          class="text-yellow-300 font-semibold hover:text-yellow-200 transition"
+          >signup</a
+        >
+      </p>
+    </div>
+  </body>
+</html>

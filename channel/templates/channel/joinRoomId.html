@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join Room</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            backgroundImage: {
+              "gradient-main": "linear-gradient(135deg, #3b82f6, #9333ea)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body
+    class="flex items-center justify-center min-h-screen bg-gradient-main text-white font-sans"
+  >
+    <div
+      class="relative w-full max-w-sm bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-2xl p-8 text-center transition-transform transform hover:scale-[1.02]"
+    >
+      <!-- Animated Circle Background -->
+      <div
+        class="absolute -top-10 -right-10 w-32 h-32 bg-purple-500/30 rounded-full blur-2xl"
+      ></div>
+      <div
+        class="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-500/30 rounded-full blur-2xl"
+      ></div>
+
+      <!-- Header -->
+      <h1 class="text-3xl font-bold mb-2">🔗 Join a Meeting</h1>
+      <p class="text-gray-200 mb-6">
+        Enter your <span class="font-semibold text-yellow-300">Room ID</span> to
+        connect instantly.
+      </p>
+
+      <!-- Form -->
+      <form method="POST" class="space-y-5 relative z-10">
+        {% csrf_token %}
+        <div class="text-left">
+          <label
+            for="roomid"
+            class="block text-gray-100 text-lg font-medium mb-2"
+            >Room ID</label
+          >
+          <input
+            id="roomid"
+            name="roomID"
+            type="text"
+            placeholder="Enter Room ID..."
+            class="w-full px-4 py-3 border border-white/30 rounded-xl bg-white/20 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:bg-white/30 transition"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-yellow-400 text-gray-900 font-semibold py-3 rounded-xl hover:bg-yellow-300 transition transform hover:scale-105 shadow-lg"
+        >
+          🚀 Join Room
+        </button>
+      </form>
+
+      <!-- Back Link -->
+      <div class="mt-6">
+        <a
+          href="{% url "dashboard"%}"
+          class="text-sm text-gray-200 hover:text-white transition"
+        >
+          ← Back to Dashboard
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

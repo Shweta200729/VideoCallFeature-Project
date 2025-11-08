@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            backgroundImage: {
+              'gradient-main': 'linear-gradient(135deg, #3b82f6, #9333ea)',
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body class="bg-gradient-main min-h-screen flex flex-col text-white">
+    <!-- Navbar -->
+    <nav
+      class="bg-white/10 backdrop-blur-md text-white px-6 py-4 flex justify-between items-center shadow-lg border-b border-white/20"
+    >
+      <h1 class="text-3xl font-extrabold tracking-wide">
+        🎥 VideoCall Dashboard
+      </h1>
+      <a
+        href="{% url 'logout' %}"
+        class="bg-red-500 hover:bg-red-600 text-white font-semibold px-5 py-2 rounded-full transition transform hover:scale-105 shadow-md"
+      >
+        Logout
+      </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main
+      class="flex flex-col items-center justify-center grow px-6 mt-10 text-center"
+    >
+      <h2 class="text-4xl font-bold mb-4 drop-shadow-lg">
+        Welcome, <span class="text-yellow-300">{{ user.username }}</span> 👋
+      </h2>
+      <p class="text-gray-200 mb-10 text-lg">
+        Ready to start or join a meeting? Choose an option below.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 w-full max-w-4xl">
+        <!-- New Meeting -->
+        <a
+          href="{% url 'meeting' %}"
+          class="bg-white/20 backdrop-blur-lg hover:bg-green-500/80 hover:text-white text-white font-semibold py-6 rounded-2xl shadow-xl transition transform hover:scale-110 border border-white/30"
+        >
+          <div class="flex flex-col items-center">
+            <span class="text-5xl mb-3">➕</span>
+            <span class="text-xl font-bold">New Meeting</span>
+          </div>
+        </a>
+
+        <!-- Join Meeting -->
+        <a
+          href="{% url 'joinRoom' %}"
+          class="bg-white/20 backdrop-blur-lg hover:bg-blue-500/80 hover:text-white text-white font-semibold py-6 rounded-2xl shadow-xl transition transform hover:scale-110 border border-white/30"
+        >
+          <div class="flex flex-col items-center">
+            <span class="text-5xl mb-3">🔗</span>
+            <span class="text-xl font-bold">Join Meeting</span>
+          </div>
+        </a>
+
+        <!-- Logout -->
+        <a
+          href="{% url 'logout' %}"
+          class="bg-white/20 backdrop-blur-lg hover:bg-red-500/80 hover:text-white text-white font-semibold py-6 rounded-2xl shadow-xl transition transform hover:scale-110 border border-white/30"
+        >
+          <div class="flex flex-col items-center">
+            <span class="text-5xl mb-3">🚪</span>
+            <span class="text-xl font-bold">Logout</span>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-gray-200 py-6 border-t border-white/20">
+      <p class="text-sm">
+        © 2025 <span class="font-semibold">VideoCall App</span> | Designed by
+        <span class="text-yellow-300 font-semibold">Shweta</span> 💻
+      </p>
+    </footer>
+  </body>
+</html>
