@@ -9,14 +9,14 @@ def signup_view(request):
     if request.method == "POST":
         form = signup(request.POST)
         if form.is_valid():
-            user = form.save()  # Creates and saves user in the DB
-            login(request, user)  # Log the user in immediately
+            user = form.save()  
+            login(request, user) 
             return redirect("loginpage")  # Redirect to login page
         else:
             print(form.errors)  # <-- Helpful for debugging invalid form
     else:
         form = signup()
-    
+        print("invalid form")
     return render(request, "channel/sign_up.html", {"form": form})
 def loginpage(request):
     try:
